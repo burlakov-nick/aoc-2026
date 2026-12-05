@@ -1,4 +1,5 @@
 import re
+import sys
 import time
 from collections.abc import Callable
 from typing import Any
@@ -72,6 +73,8 @@ def run_input(solve: Callable, extra=None):
 
 
 def run(solve: Callable, *, skip_sample: bool = False, skip_input: bool = False, sample=None, input=None):
+    sys.setrecursionlimit(1000000)
+
     if not skip_sample:
         run_sample(solve, sample)
     if not skip_input:
