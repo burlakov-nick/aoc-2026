@@ -37,7 +37,7 @@ class Grid:
         return True
 
     def can_place_complex(self, pos: V, pipe: str) -> bool:
-        can = False
+        can = True
         grid = self.grid
         grid[pos] = pipe
 
@@ -47,13 +47,13 @@ class Grid:
                 grid[pos + dir] = self.placeable(pos + dir)[0]
                 is_loop, loop_len = self.loop(pos)
                 if is_loop and loop_len < self.pipes_total:
-                    can = True
+                    can = False
                 grid[pos + dir] = "."
 
         # placing a pipe doesn't leave disconneted dots set
         for dir in all_dirs:
             if pos + dir in grid and grid[pos + dir] == "." and self.disconnected_dots(pos + dir):
-                can = True
+                can = False
 
         grid[pos] = "."
         return can
@@ -63,7 +63,7 @@ class Grid:
             pipe
             for pipe in pipe_dirs.keys()
             if self.can_place(pos, pipe)
-            and (not with_complex_checks or not self.can_place_complex(pos, pipe))
+            and (not with_complex_checks or self.can_place_complex(pos, pipe))
         ]
 
     def dots(self) -> list[V]:
@@ -110,7 +110,7 @@ class Grid:
         return all(not self.placeable(dot) for dot in dots)
 
 
-def place_loop(grid: Grid, with_complex_checks: bool) -> None:
+def handle(grid: Grid, with_complex_checks: bool) -> None:
     placed = True
     while placed:
         placed = False
@@ -126,7 +126,7 @@ def solve(r: Reader):
     grid = Grid(g, n, m)
 
     for with_complex_checks in [False, True]:
-        place_loop(grid, with_complex_checks)
+        handle(grid, with_complex_checks)
         print(grid.hash())
 
 
