@@ -1,3 +1,4 @@
+# type: ignore
 from collections import deque
 
 from aoc import *
@@ -33,7 +34,7 @@ def try_move(grid: dict[V, str], pos_list: tuple[V], shift: V) -> tuple[V]:
     return tuple(move(pos) for pos in pos_list)
 
 
-def bfs(grid: dict[V, str], start: tuple[V], finish: tuple[V]) -> int:
+def bfs(grid: dict[V, str], start: tuple[V, ...], finish: tuple[V, ...]) -> int:
     dist: dict[V, int] = dict()
     q = deque()
     q.append(start)

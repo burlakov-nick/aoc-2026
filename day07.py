@@ -1,3 +1,4 @@
+# type: ignore
 from sympy import Expr, Symbol, linsolve
 
 from aoc import *

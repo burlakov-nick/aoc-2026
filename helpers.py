@@ -1,5 +1,5 @@
 from collections import defaultdict, deque
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Iterator
 from itertools import islice
 
 MISSING = object()
@@ -44,14 +44,14 @@ def flatten[T](list2: Iterable[Iterable[T]]) -> list[T]:
     return [y for x in list2 for y in x]
 
 
-def last[T](xs: Iterable[T]) -> T:
+def last[T](xs: Iterable[T]) -> T | None:
     result = None
     for x in xs:
         result = x
     return result
 
 
-def sliding_window[T](xs: Iterable[T], n: int) -> tuple:
+def sliding_window[T](xs: Iterable[T], n: int) -> Iterator[tuple[T, ...]]:
     iterator = iter(xs)
     window = deque(islice(iterator, n - 1), maxlen=n)
     for x in iterator:
